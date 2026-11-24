@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heron Mail Sorter</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #2c2a26;
+    --text-muted: #6b6860;
+    --accent: #3a7d5c;
+    --accent-light: #e8f3ec;
+    --highlight: #f2c94c;
+    --highlight-light: #fef9e7;
+    --border: #e4e1da;
+    --envelope: #d4a76a;
+    --envelope-dark: #b8894e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1917;
+      --surface: #242320;
+      --text: #e8e5df;
+      --text-muted: #9a968d;
+      --accent: #5cb88a;
+      --accent-light: #1e3328;
+      --highlight: #f2c94c;
+      --highlight-light: #2e2a1a;
+      --border: #3a3832;
+      --envelope: #d4a76a;
+      --envelope-dark: #b8894e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1917;
+    --surface: #242320;
+    --text: #e8e5df;
+    --text-muted: #9a968d;
+    --accent: #5cb88a;
+    --accent-light: #1e3328;
+    --highlight: #f2c94c;
+    --highlight-light: #2e2a1a;
+    --border: #3a3832;
+    --envelope: #d4a76a;
+    --envelope-dark: #b8894e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 50ch;
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .step-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-content h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .step-content p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 55ch;
+    margin-bottom: 0.8rem;
+  }
+
+  .scene {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .scene-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .envelope-stack {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .envelope {
+    width: 80px;
+    height: 56px;
+    background: var(--highlight-light);
+    border: 2px solid var(--envelope);
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.2;
+    padding: 0.25rem;
+  }
+
+  .envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 20px solid var(--envelope);
+    opacity: 0.4;
+  }
+
+  .envelope.has-photo {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .envelope.has-note {
+    border-color: var(--highlight);
+    border-style: dashed;
+  }
+
+  .info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .info-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    font-size: 0.85rem;
+  }
+
+  .info-label {
+    font-weight: 500;
+    color: var(--accent);
+    min-width: 90px;
+    flex-shrink: 0;
+  }
+
+  .info-value {
+    color: var(--text);
+  }
+
+  .confidence {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .confidence.high {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .confidence.medium {
+    background: var(--highlight-light);
+    color: var(--envelope-dark);
+  }
+
+  .bins {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .bin {
+    padding: 0.7rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .bin-name {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-bottom: 0.15rem;
+  }
+
+  .bin-desc {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  .bin.active {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .bin.active .bin-name {
+    color: var(--accent);
+  }
+
+  .uncertainty-box {
+    background: var(--highlight-light);
+    border: 1px dashed var(--highlight);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .uncertainty-box strong {
+    color: var(--envelope-dark);
+  }
+
+  .summary-card {
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+  }
+
+  .summary-card p {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 0;
+  }
+
+  .analogy {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .analogy h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .analogy p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    max-width: 58ch;
+  }
+
+  @media (max-width: 520px) {
+    .page { padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 2rem; }
+    .step { grid-template-columns: 44px 1fr; }
+    .step-number { width: 44px; height: 44px; font-size: 1.3rem; }
+    .bins { grid-template-columns: 1fr; }
+    .envelope { width: 70px; height: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>How the Heron Mail Sorter Works</h1>
+  <p class="subtitle">Imagine you work at a company that builds doors and windows. Every day, people send you letters asking for help. Here's how a computer helps sort them out.</p>
+
+  <div class="story">
+
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h2>Open the mail</h2>
+        <p>Every morning, a pile of messages arrives. Some are neat typed emails. Some have photos attached. Some even have handwritten notes scribbled on paper!</p>
+        <p>The computer's first job is to open everything up and look at it &mdash; just like you'd open envelopes and spread the papers on your desk.</p>
+        <div class="scene">
+          <div class="scene-label">Today's mail pile</div>
+          <div class="envelope-stack">
+            <div class="envelope">Typed email</div>
+            <div class="envelope has-photo">Email + photos</div>
+            <div class="envelope has-note">Handwritten note</div>
+            <div class="envelope">Short email</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h2>Read everything carefully</h2>
+        <p>Now the computer reads each message &mdash; even messy handwriting and photos of doors. It's like a really good reader who can figure out what someone means even when they spell things wrong or use nicknames.</p>
+        <p>For example, if someone writes <em>"21 dorsets, redwood, no cill"</em> the computer figures out they mean <strong>21 door sets, made of redwood timber, with no window sill</strong>.</p>
+        <div class="scene">
+          <div class="scene-label">What the customer wrote vs. what the computer understood</div>
+          <div class="info-card">
+            <div class="info-row">
+              <span class="info-label">They wrote:</span>
+              <span class="info-value">"21 dorsets, redwood, no cill, low threshold"</span>
+            </div>
+            <div class="info-row" style="margin-top: 0.3rem; padding-top: 0.5rem; border-top: 1px solid var(--border);">
+              <span class="info-label">Meaning:</span>
+              <span class="info-value">21 door-and-frame sets, redwood timber frames, no window sill, low door threshold</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h2>Fill in a tidy form</h2>
+        <p>Every message is different &mdash; some are long, some are short, some are photos. But the computer puts all the important bits into the same neat form, so everyone at the company sees the information the same way.</p>
+        <div class="scene">
+          <div class="scene-label">The tidy form</div>
+          <div class="info-card">
+            <div class="info-row">
+              <span class="info-label">Customer</span>
+              <span class="info-value">Shane McLaughlin</span>
+              <span class="confidence high">sure</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Project</span>
+              <span class="info-value">Murray Cottages, Edinburgh</span>
+              <span class="confidence high">sure</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">What</span>
+              <span class="info-value">21 doorsets, 44mm, redwood frames</span>
+              <span class="confidence high">sure</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Door sizes</span>
+              <span class="info-value">1090&times;2110, 1020&times;2100, etc.</span>
+              <span class="confidence medium">from handwriting</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">They need</span>
+              <span class="info-value">A price quote</span>
+              <span class="confidence high">sure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h2>Sort into the right bin</h2>
+        <p>The company has four teams. The computer figures out which team should handle each message &mdash; not just by looking for keywords, but by <em>understanding what the person actually wants</em>.</p>
+        <p>Asking for a price? That goes to the Estimating team. Something broken? That goes to the Remedials team.</p>
+        <div class="scene">
+          <div class="scene-label">The four team bins</div>
+          <div class="bins">
+            <div class="bin active">
+              <div class="bin-name">Estimating</div>
+              <div class="bin-desc">Prices and quotes</div>
+            </div>
+            <div class="bin">
+              <div class="bin-name">Technical</div>
+              <div class="bin-desc">Drawings and measurements</div>
+            </div>
+            <div class="bin">
+              <div class="bin-name">Remedials</div>
+              <div class="bin-desc">Fixing broken things</div>
+            </div>
+            <div class="bin">
+              <div class="bin-name">Production</div>
+              <div class="bin-desc">Making and delivering</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h2>Raise your hand when unsure</h2>
+        <p>Here's the most important part: the computer doesn't pretend to know things it doesn't. If the handwriting is hard to read, or the customer forgot to mention their deadline, the computer raises its hand and says <strong>"a human should check this."</strong></p>
+        <div class="uncertainty-box">
+          <strong>"I read this as 1090 &times; 2120, but the handwriting is a bit wobbly. Confidence: 70%. A person should double-check this measurement."</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <h2>Pass it to the right person</h2>
+        <p>Finally, the computer looks at a list of staff members and picks the best person for the job. If the message is about door quotes in Edinburgh, it might send it to the estimator who handles Scottish projects.</p>
+        <p>And if the staff list changes? No problem &mdash; just update the list. The computer doesn't need to be reprogrammed.</p>
+        <div class="summary-card">
+          <p><strong>Result:</strong> A messy pile of emails, photos, and handwritten notes gets turned into neat, organised work tickets &mdash; each routed to the right person, with any guesses clearly flagged.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="analogy">
+    <h2>Think of it like a school office</h2>
+    <p>Imagine every student in a school sends a note to the office at the same time. Some are typed, some are scribbled on scrap paper, some have photos stapled on. The school secretary reads each one, writes down the important bits on a proper form, decides whether it goes to the nurse, the headteacher, the IT person, or the caretaker &mdash; and puts a sticky note on anything they're not 100% sure about. That's exactly what this system does, except the secretary is a computer that can handle hundreds of messages without getting tired.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "staff": [
+    {
+      "name": "Mark Crilly",
+      "role": "Senior Estimator",
+      "team": "Estimating / Commercial",
+      "responsibilities": ["quotations", "tenders", "pricing", "commercial deadlines"],
+      "specialisms": ["doors", "doorsets", "large residential projects"],
+      "location": "Headquarters"
+    },
+    {
+      "name": "Emma Johnston",
+      "role": "Remedials Coordinator",
+      "team": "Remedials / Customer Service",
+      "responsibilities": ["defects", "warranty claims", "repairs", "site visits"],
+      "specialisms": ["sash windows", "replacement parts", "customer complaints"],
+      "location": "Headquarters"
+    },
+    {
+      "name": "Michael Bell",
+      "role": "Technical Designer",
+      "team": "Technical / Design",
+      "responsibilities": ["drawings", "specifications", "dimensions", "technical queries"],
+      "specialisms": ["window design", "heritage products", "bespoke joinery"],
+      "location": "Headquarters"
+    },
+    {
+      "name": "John Mullan",
+      "role": "Production Manager",
+      "team": "Production / Operations",
+      "responsibilities": ["manufacturing", "scheduling", "delivery coordination"],
+      "specialisms": ["production planning", "material sourcing", "quality control"],
+      "location": "Headquarters"
+    },
+    {
+      "name": "Susan Clarke",
+      "role": "Commercial Administrator",
+      "team": "Estimating / Commercial",
+      "responsibilities": ["logging enquiries", "document management", "quote tracking"],
+      "specialisms": ["administration", "record keeping"],
+      "location": "Headquarters"
+    }
+  ]
+}
