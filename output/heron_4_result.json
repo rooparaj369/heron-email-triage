@@ -30,7 +30,7 @@
     "confidence": 0.9,
     "notes": null
   },
-  "request_type": "quotation",
+  "request_type": "new_quotation",
   "summary": "Request for a quotation for 21 doorsets for Murray Cottages, with specific requirements for doorblanks, frames, and fittings.",
   "requirements": [
     {
@@ -42,38 +42,37 @@
       "opening_direction": null,
       "source": "email_body",
       "confidence": 0.9,
-      "notes": "Specific dimensions and opening directions are listed in the handwritten note."
+      "notes": "Specific details for each door are in the handwritten note."
     }
   ],
   "deadline": null,
   "defects": [],
   "required_action": "Provide a quotation for the specified doorsets.",
   "missing_information": [
-    "Finish details",
-    "Confirmation of any specific deadlines"
+    "Deadline for quotation"
   ],
   "uncertainties": [
     {
       "field": "dimensions",
-      "issue": "Dimensions are listed in handwritten note but need confirmation.",
+      "issue": "Specific dimensions for each door are listed in the handwritten note, but verification is recommended.",
       "suggested_value": null,
-      "confidence": 0.6,
+      "confidence": 0.7,
       "human_verification_recommended": true
     }
   ],
   "triage": {
     "primary_route": "Estimating / Commercial",
     "secondary_route": null,
-    "reason": "The enquiry is primarily about obtaining a quotation for doorsets, which falls under the Estimating / Commercial department's responsibilities.",
+    "reason": "The enquiry is primarily about obtaining a quotation for doorsets, which falls under the Estimating / Commercial department.",
     "confidence": 0.9,
     "human_review_required": true,
-    "human_review_reason": "Missing critical information such as finish details and confirmation of specific deadlines, which are necessary for accurate quoting."
+    "human_review_reason": "The deadline for the quotation is missing, which is critical information for processing the request."
   },
   "staff_routing": {
     "recommended_staff": "Mark Crilly",
     "role": "Senior Estimator",
     "team": "Estimating / Commercial",
-    "reason": "Mark Crilly specializes in doors and doorsets, making him the best fit to handle this quotation request.",
+    "reason": "Mark Crilly specializes in doors and doorsets, making him the best fit for providing a quotation for the specified doorsets.",
     "confidence": 0.85
   },
   "attachments_processed": [

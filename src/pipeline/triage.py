@@ -161,7 +161,7 @@ def _parse_department(name: str) -> Department:
         return Department.REMEDIALS
     if "production" in name_lower or "operation" in name_lower:
         return Department.PRODUCTION
-    return Department.ESTIMATING
+    return Department.MANUAL_TRIAGE
 
 
 def triage(

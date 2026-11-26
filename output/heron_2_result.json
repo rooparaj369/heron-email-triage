@@ -30,13 +30,13 @@
     "confidence": 0.9,
     "notes": null
   },
-  "request_type": "remedial",
+  "request_type": "defect_report",
   "summary": "The top sash of a window is not staying up. The customer is asking for recommendations to fix it on site or if tenant details are needed for a service engineer visit.",
   "requirements": [],
   "deadline": null,
   "defects": [
     {
-      "value": "Top sash not staying up",
+      "value": "Top sash is not staying up.",
       "source": "email_body",
       "confidence": 0.9,
       "notes": null
@@ -44,22 +44,22 @@
   ],
   "required_action": "Provide recommendations for fixing the sash on site or arrange for a service engineer visit.",
   "missing_information": [
-    "Tenant details if a service engineer visit is needed"
+    "Tenant details if a service engineer visit is needed."
   ],
   "uncertainties": [],
   "triage": {
     "primary_route": "Remedials / Customer Service",
     "secondary_route": null,
-    "reason": "The enquiry is about a defect with a window sash not staying up, which falls under remedial actions such as repairs or site visits.",
+    "reason": "The enquiry is about a defect with a window sash not staying up, which falls under defects and repairs handled by the Remedials / Customer Service department.",
     "confidence": 0.9,
-    "human_review_required": false,
-    "human_review_reason": null
+    "human_review_required": true,
+    "human_review_reason": "The enquiry mentions a defect and requires tenant details for a service engineer visit, which are missing."
   },
   "staff_routing": {
     "recommended_staff": "Emma Johnston",
     "role": "Remedials Coordinator",
     "team": "Remedials / Customer Service",
-    "reason": "Emma Johnston specializes in sash windows and handles defects, warranty claims, and site visits, making her the best fit for this enquiry.",
+    "reason": "Emma Johnston specializes in sash windows and customer complaints, making her the best fit for handling defect reports and arranging site visits.",
     "confidence": 0.85
   },
   "attachments_processed": [

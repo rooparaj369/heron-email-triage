@@ -54,10 +54,12 @@ def store_email(email_id: str, summary: str, result_dict: dict):
     client = _get_qdrant_client()
 
     text_to_embed = f"{summary}\n\nType: {result_dict.get('request_type', '')}"
-    if result_dict.get("customer", {}).get("value"):
-        text_to_embed += f"\nCustomer: {result_dict['customer']['value']}"
-    if result_dict.get("project", {}).get("value"):
-        text_to_embed += f"\nProject: {result_dict['project']['value']}"
+    customer = result_dict.get("customer") or {}
+    project = result_dict.get("project") or {}
+    if customer.get("value"):
+        text_to_embed += f"\nCustomer: {customer['value']}"
+    if project.get("value"):
+        text_to_embed += f"\nProject: {project['value']}"
 
     embedding = _get_embedding(text_to_embed)
 
@@ -71,8 +73,8 @@ def store_email(email_id: str, summary: str, result_dict: dict):
             "email_id": email_id,
             "summary": summary,
             "request_type": result_dict.get("request_type", ""),
-            "customer": result_dict.get("customer", {}).get("value") if result_dict.get("customer") else None,
-            "project": result_dict.get("project", {}).get("value") if result_dict.get("project") else None,
+            "customer": customer.get("value"),
+            "project": project.get("value"),
             "primary_route": triage.get("primary_route"),
             "assigned_staff": staff.get("recommended_staff"),
             "triage_confidence": triage.get("confidence"),

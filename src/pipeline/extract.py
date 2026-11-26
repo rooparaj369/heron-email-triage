@@ -42,7 +42,7 @@ Heron Joinery receives enquiries about:
   "project": {"value": "project name or null", "source": "email_body", "confidence": 0.9, "notes": null},
   "site_address": {"value": "address or null", "source": "email_body", "confidence": 0.9, "notes": null},
   "reference": {"value": "ref number or null", "source": "email_body", "confidence": 0.9, "notes": null},
-  "request_type": "quotation|remedial|technical_query|order|general_enquiry|complaint|information",
+  "request_type": "one of: new_quotation, tender_invitation, budget_estimate, quote_revision, sample_request, technical_query, drawing_request, drawing_approval, specification_change, site_measurement, order_confirmation, order_variation, production_update, scheduling, delivery_query, installation_coordination, defect_report, warranty_claim, site_attendance_request, replacement_parts, complaint, document_request, invoice_payment, supplier_quotation, material_availability, subcontractor, health_safety, job_application, marketing_sales, spam, general_enquiry",
   "summary": "1-3 sentence summary of what the customer is asking for",
   "requirements": [
     {

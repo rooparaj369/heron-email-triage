@@ -9,17 +9,53 @@ class SourceType(str, Enum):
     PHOTOGRAPH = "photograph"
     HANDWRITTEN_NOTE = "handwritten_note"
     SCHEDULE = "schedule"
+    VOICEMAIL = "voicemail"
     UNKNOWN = "unknown"
 
 
 class RequestType(str, Enum):
-    QUOTATION = "quotation"
-    REMEDIAL = "remedial"
+    # Estimating / Commercial
+    NEW_QUOTATION = "new_quotation"
+    TENDER_INVITATION = "tender_invitation"
+    BUDGET_ESTIMATE = "budget_estimate"
+    QUOTE_REVISION = "quote_revision"
+    SAMPLE_REQUEST = "sample_request"
+
+    # Technical / Design
     TECHNICAL_QUERY = "technical_query"
-    ORDER = "order"
-    GENERAL_ENQUIRY = "general_enquiry"
+    DRAWING_REQUEST = "drawing_request"
+    DRAWING_APPROVAL = "drawing_approval"
+    SPECIFICATION_CHANGE = "specification_change"
+    SITE_MEASUREMENT = "site_measurement"
+
+    # Production / Operations
+    ORDER_CONFIRMATION = "order_confirmation"
+    ORDER_VARIATION = "order_variation"
+    PRODUCTION_UPDATE = "production_update"
+    SCHEDULING = "scheduling"
+    DELIVERY_QUERY = "delivery_query"
+    INSTALLATION_COORDINATION = "installation_coordination"
+
+    # Remedials / Customer Service
+    DEFECT_REPORT = "defect_report"
+    WARRANTY_CLAIM = "warranty_claim"
+    SITE_ATTENDANCE_REQUEST = "site_attendance_request"
+    REPLACEMENT_PARTS = "replacement_parts"
     COMPLAINT = "complaint"
-    INFORMATION = "information"
+    DOCUMENT_REQUEST = "document_request"
+
+    # Internal / Business support
+    INVOICE_PAYMENT = "invoice_payment"
+    SUPPLIER_QUOTATION = "supplier_quotation"
+    MATERIAL_AVAILABILITY = "material_availability"
+    SUBCONTRACTOR = "subcontractor"
+    HEALTH_SAFETY = "health_safety"
+    JOB_APPLICATION = "job_application"
+    MARKETING_SALES = "marketing_sales"
+    SPAM = "spam"
+
+    # Fallback
+    GENERAL_ENQUIRY = "general_enquiry"
 
 
 class Department(str, Enum):
@@ -27,6 +63,7 @@ class Department(str, Enum):
     TECHNICAL = "Technical / Design"
     REMEDIALS = "Remedials / Customer Service"
     PRODUCTION = "Production / Operations"
+    MANUAL_TRIAGE = "Manual Triage"
 
 
 class ExtractedItem(BaseModel):
@@ -80,7 +117,7 @@ class EmailTriage(BaseModel):
     project: ExtractedItem | None = None
     site_address: ExtractedItem | None = None
     reference: ExtractedItem | None = None
-    request_type: RequestType
+    request_type: RequestType = RequestType.GENERAL_ENQUIRY
     summary: str
     requirements: list[Requirement] = Field(default_factory=list)
     deadline: ExtractedItem | None = None

@@ -37,7 +37,7 @@ A multimodal LLM handles all of these natively — it reads text, interprets pho
 Prepares raw input for the LLM:
 
 - **Text PDFs:** PyMuPDF extracts selectable text directly
-- **Scanned PDFs:** When no text is found, renders each page as a full-page image at 200 DPI and sends it to GPT-4o's vision capability
+- **Scanned PDFs:** When no text is found, renders each page as a full-page image at 150 DPI and sends it to GPT-4o's vision capability
 - **Embedded images:** Extracts photos from text PDFs (e.g., door photos in attachments)
 - **Standalone images:** Loads JPG/PNG attachments directly (WhatsApp photos)
 - **Attachment discovery:** Automatically finds related files using naming conventions (`Heron_X_attachment_*.pdf`, `Heron_X_attachments/` directory)

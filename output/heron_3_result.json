@@ -10,23 +10,22 @@
   "project": null,
   "site_address": null,
   "reference": null,
-  "request_type": "remedial",
-  "summary": "Shane McLaughlin is requesting the availability of the remedial team for a customer issue.",
+  "request_type": "defect_report",
+  "summary": "The customer has sent images of defects and is requesting availability for the remedial team.",
   "requirements": [],
   "deadline": null,
   "defects": [
     {
-      "value": "Images show scratches and holes in the joinery.",
+      "value": "Images show scratches, holes, and installation issues.",
       "source": "photograph",
       "confidence": 0.9,
       "notes": null
     }
   ],
-  "required_action": "Check availability of the remedial team.",
+  "required_action": "Check availability for the remedial team to address the defects.",
   "missing_information": [
-    "Customer's full name",
     "Site address",
-    "Specific details of the remedial work required"
+    "Specific details of the defects"
   ],
   "uncertainties": [
     {
@@ -40,16 +39,16 @@
   "triage": {
     "primary_route": "Remedials / Customer Service",
     "secondary_route": null,
-    "reason": "The enquiry is about a customer issue requiring remedial action, specifically involving defects in joinery.",
+    "reason": "The enquiry is primarily about defects and requires the remedial team to address the issues reported in the images.",
     "confidence": 0.9,
     "human_review_required": true,
-    "human_review_reason": "The request is based on images showing defects without a written description, and critical information such as the customer's full name and site address is missing."
+    "human_review_reason": "The report is based on images without a written description, and critical information such as site address and specific defect details are missing."
   },
   "staff_routing": {
     "recommended_staff": "Emma Johnston",
     "role": "Remedials Coordinator",
     "team": "Remedials / Customer Service",
-    "reason": "Emma Johnston specializes in handling defects, warranty claims, and site visits, making her the best fit for coordinating remedial actions.",
+    "reason": "Emma Johnston specializes in handling defects, warranty claims, and coordinating site visits, making her the best fit for this enquiry.",
     "confidence": 0.85
   },
   "attachments_processed": [
