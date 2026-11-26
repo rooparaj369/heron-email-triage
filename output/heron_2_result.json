@@ -1,0 +1,69 @@
+{
+  "email_id": "Heron_2",
+  "customer": {
+    "value": "Joseph Rafferty",
+    "source": "email_body",
+    "confidence": 0.95,
+    "notes": null
+  },
+  "organisation": {
+    "value": "Ulster University",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "project": {
+    "value": "W1 Lounge",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "site_address": {
+    "value": "212 Mont Cour",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "reference": {
+    "value": "WA260492 126671-168 ERC",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "request_type": "remedial",
+  "summary": "The top sash of a window is not staying up. The customer is asking for recommendations to fix it on site or if tenant details are needed for a service engineer visit.",
+  "requirements": [],
+  "deadline": null,
+  "defects": [
+    {
+      "value": "Top sash not staying up",
+      "source": "email_body",
+      "confidence": 0.9,
+      "notes": null
+    }
+  ],
+  "required_action": "Provide recommendations for fixing the sash on site or arrange for a service engineer visit.",
+  "missing_information": [
+    "Tenant details if a service engineer visit is needed"
+  ],
+  "uncertainties": [],
+  "triage": {
+    "primary_route": "Remedials / Customer Service",
+    "secondary_route": null,
+    "reason": "The enquiry is about a defect with a window sash not staying up, which falls under remedial actions such as repairs or site visits.",
+    "confidence": 0.9,
+    "human_review_required": false,
+    "human_review_reason": null
+  },
+  "staff_routing": {
+    "recommended_staff": "Emma Johnston",
+    "role": "Remedials Coordinator",
+    "team": "Remedials / Customer Service",
+    "reason": "Emma Johnston specializes in sash windows and handles defects, warranty claims, and site visits, making her the best fit for this enquiry.",
+    "confidence": 0.85
+  },
+  "attachments_processed": [
+    "Heron_2 email page 1 from Heron_2.pdf"
+  ],
+  "raw_email_metadata": null
+}

@@ -210,6 +210,7 @@ def _find_attachments(email_path: Path) -> list[Path]:
             if p.is_file():
                 attachments.append(p)
 
+    attachments.sort(key=lambda p: p.stat().st_size)
     return attachments
 
 

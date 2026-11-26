@@ -1,0 +1,84 @@
+{
+  "email_id": "Heron_4",
+  "customer": {
+    "value": "Shane McLaughlin",
+    "source": "email_body",
+    "confidence": 0.95,
+    "notes": null
+  },
+  "organisation": {
+    "value": "Heron Joinery",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "project": {
+    "value": "Murray Cottages",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "site_address": {
+    "value": "1-20 Anywhere Rd, Edinburgh, EH67 1TB",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "reference": {
+    "value": "Murray Cottages",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "request_type": "quotation",
+  "summary": "Request for a quotation for 21 doorsets for Murray Cottages, with specific requirements for doorblanks, frames, and fittings.",
+  "requirements": [
+    {
+      "description": "21 doorsets, all doorblanks, frame in Redwood, no cill, low threshold, 44mm mill panel, AV4 Heritage and Letter Plate, 45x25 solid hardwood plant ons, glass panes and astrigals as per photos.",
+      "dimensions": null,
+      "quantity": "21",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": null,
+      "source": "email_body",
+      "confidence": 0.9,
+      "notes": "Specific dimensions and opening directions are listed in the handwritten note."
+    }
+  ],
+  "deadline": null,
+  "defects": [],
+  "required_action": "Provide a quotation for the specified doorsets.",
+  "missing_information": [
+    "Finish details",
+    "Confirmation of any specific deadlines"
+  ],
+  "uncertainties": [
+    {
+      "field": "dimensions",
+      "issue": "Dimensions are listed in handwritten note but need confirmation.",
+      "suggested_value": null,
+      "confidence": 0.6,
+      "human_verification_recommended": true
+    }
+  ],
+  "triage": {
+    "primary_route": "Estimating / Commercial",
+    "secondary_route": null,
+    "reason": "The enquiry is primarily about obtaining a quotation for doorsets, which falls under the Estimating / Commercial department's responsibilities.",
+    "confidence": 0.9,
+    "human_review_required": true,
+    "human_review_reason": "Missing critical information such as finish details and confirmation of specific deadlines, which are necessary for accurate quoting."
+  },
+  "staff_routing": {
+    "recommended_staff": "Mark Crilly",
+    "role": "Senior Estimator",
+    "team": "Estimating / Commercial",
+    "reason": "Mark Crilly specializes in doors and doorsets, making him the best fit to handle this quotation request.",
+    "confidence": 0.85
+  },
+  "attachments_processed": [
+    "Heron_4_attachment_4.pdf",
+    "Heron_4_attachment_1.pdf"
+  ],
+  "raw_email_metadata": null
+}

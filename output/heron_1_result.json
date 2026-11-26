@@ -1,0 +1,55 @@
+{
+  "email_id": "Heron_1",
+  "customer": {
+    "value": "Nick",
+    "source": "email_body",
+    "confidence": 0.95,
+    "notes": null
+  },
+  "organisation": null,
+  "project": {
+    "value": "21 Alpha Road",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "site_address": {
+    "value": "21 Alpha Road",
+    "source": "email_body",
+    "confidence": 0.9,
+    "notes": null
+  },
+  "reference": null,
+  "request_type": "remedial",
+  "summary": "The customer is requesting information on the process for remedials as one of the sashes won't stay open.",
+  "requirements": [],
+  "deadline": null,
+  "defects": [
+    {
+      "value": "One of the sashes won't stay open.",
+      "source": "email_body",
+      "confidence": 0.9,
+      "notes": null
+    }
+  ],
+  "required_action": "Provide information on the process for remedials.",
+  "missing_information": [],
+  "uncertainties": [],
+  "triage": {
+    "primary_route": "Remedials / Customer Service",
+    "secondary_route": null,
+    "reason": "The customer is reporting a defect with a sash window that won't stay open and is requesting information on the remedial process.",
+    "confidence": 0.9,
+    "human_review_required": false,
+    "human_review_reason": null
+  },
+  "staff_routing": {
+    "recommended_staff": "Emma Johnston",
+    "role": "Remedials Coordinator",
+    "team": "Remedials / Customer Service",
+    "reason": "Emma Johnston specializes in sash windows and handles defects and remedial processes.",
+    "confidence": 0.85
+  },
+  "attachments_processed": [],
+  "raw_email_metadata": null
+}

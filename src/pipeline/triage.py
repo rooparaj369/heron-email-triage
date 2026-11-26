@@ -57,6 +57,14 @@ TRIAGE_PROMPT = """You are a routing expert for Heron Joinery. Given a structure
 - Customer confirming an order for manufacturing → Production / Operations
 - Mixed enquiries: route to the DOMINANT intent as primary, secondary for the other part
 
+## Human review rules — set human_review_required to TRUE when ANY of these apply:
+- Missing critical information (dimensions, quantities, or specifications needed to quote or manufacture)
+- Input includes handwritten notes, photos, or scanned content where OCR/vision confidence is uncertain
+- Defect or remedial reports based only on photos without written description
+- Ambiguous request type (could be routed to more than one department with similar confidence)
+- Customer appears frustrated or the enquiry mentions a complaint
+Always explain the reason clearly in human_review_reason.
+
 Return ONLY a JSON object:
 {{
   "primary_route": "department name exactly as listed",

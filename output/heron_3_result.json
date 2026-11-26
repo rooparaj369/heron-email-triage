@@ -1,0 +1,61 @@
+{
+  "email_id": "Heron_3",
+  "customer": {
+    "value": "Emma",
+    "source": "email_body",
+    "confidence": 0.95,
+    "notes": null
+  },
+  "organisation": null,
+  "project": null,
+  "site_address": null,
+  "reference": null,
+  "request_type": "remedial",
+  "summary": "Shane McLaughlin is requesting the availability of the remedial team for a customer issue.",
+  "requirements": [],
+  "deadline": null,
+  "defects": [
+    {
+      "value": "Images show scratches and holes in the joinery.",
+      "source": "photograph",
+      "confidence": 0.9,
+      "notes": null
+    }
+  ],
+  "required_action": "Check availability of the remedial team.",
+  "missing_information": [
+    "Customer's full name",
+    "Site address",
+    "Specific details of the remedial work required"
+  ],
+  "uncertainties": [
+    {
+      "field": "defects",
+      "issue": "Exact nature and extent of defects are unclear from images alone.",
+      "suggested_value": null,
+      "confidence": 0.6,
+      "human_verification_recommended": true
+    }
+  ],
+  "triage": {
+    "primary_route": "Remedials / Customer Service",
+    "secondary_route": null,
+    "reason": "The enquiry is about a customer issue requiring remedial action, specifically involving defects in joinery.",
+    "confidence": 0.9,
+    "human_review_required": true,
+    "human_review_reason": "The request is based on images showing defects without a written description, and critical information such as the customer's full name and site address is missing."
+  },
+  "staff_routing": {
+    "recommended_staff": "Emma Johnston",
+    "role": "Remedials Coordinator",
+    "team": "Remedials / Customer Service",
+    "reason": "Emma Johnston specializes in handling defects, warranty claims, and site visits, making her the best fit for coordinating remedial actions.",
+    "confidence": 0.85
+  },
+  "attachments_processed": [
+    "WhatsApp Image 2025-07-07 at 14.06.51_3edb04f1.jpg",
+    "WhatsApp Image 2025-07-07 at 14.06.51_cb324449.jpg",
+    "WhatsApp Image 2025-07-07 at 14.06.51_7c5028ed.jpg"
+  ],
+  "raw_email_metadata": null
+}
