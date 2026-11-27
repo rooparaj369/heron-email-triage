@@ -12,8 +12,8 @@ PDF/Image Input → Ingest → Extract (GPT-4o) → Triage (GPT-4o) → Structur
                Render scans  Confidence scores  Flag for review
 ```
 
-**Backend:** FastAPI REST API (Python)
-**Frontend:** Next.js + TypeScript + Tailwind CSS
+**Backend:** FastAPI REST API (Python), deployed on Railway
+**Frontend:** Next.js + TypeScript + Tailwind CSS, deployed on Vercel
 **AI Model:** OpenAI GPT-4o (multimodal — text, images, handwriting)
 **Storage:** Neon PostgreSQL (audit trail) + Qdrant (semantic search)
 

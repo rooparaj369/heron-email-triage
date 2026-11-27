@@ -8,10 +8,13 @@ This proof-of-concept pipeline ingests customer emails (including photos, scanne
 
 **Pipeline:** Ingest → Extract → Understand → Standardise → Triage
 
+**Live Demo:** https://heron-email-triage.vercel.app
+**API:** https://heron-email-triage-production.up.railway.app
+
 ## Architecture
 
-- **Backend:** Python + FastAPI REST API
-- **Frontend:** Next.js + TypeScript + Tailwind CSS
+- **Backend:** Python + FastAPI REST API (deployed on Railway)
+- **Frontend:** Next.js + TypeScript + Tailwind CSS (deployed on Vercel)
 - **AI:** OpenAI GPT-4o (multimodal extraction + triage reasoning)
 - **Speech:** OpenAI Whisper (voicemail transcription)
 - **Database:** Neon PostgreSQL (persistent storage, audit trail)

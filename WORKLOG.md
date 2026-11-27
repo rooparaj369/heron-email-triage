@@ -103,3 +103,9 @@
 - Created dedicated Neon PostgreSQL project (`heron-email-triage`) — previously sharing database with another project
 - Re-initialised Qdrant collection and reprocessed all 4 emails
 - All results stored in both Neon (audit trail) and Qdrant (semantic search)
+
+### Deployment
+- Deployed FastAPI backend to Railway: `https://heron-email-triage-production.up.railway.app`
+- Deployed Next.js frontend to Vercel: `https://heron-email-triage.vercel.app`
+- Frontend connects to Railway backend via `NEXT_PUBLIC_API_URL` environment variable
+- Full stack now accessible via shareable link — no local setup required for demo
