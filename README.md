@@ -8,8 +8,8 @@ This proof-of-concept pipeline ingests customer emails (including photos, scanne
 
 **Pipeline:** Ingest → Extract → Understand → Standardise → Triage
 
-**Live Demo:** https://heron-email-triage.vercel.app
-**API:** https://heron-email-triage-production.up.railway.app
+**Live Demo:** https://heron-email-triage-liart.vercel.app
+**API:** https://heron-email-triage-api.up.railway.app
 
 ## Architecture
 

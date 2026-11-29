@@ -105,8 +105,8 @@
 - All results stored in both Neon (persistent storage) and Qdrant (semantic search)
 
 ### Deployment
-- Deployed FastAPI backend to Railway: `https://heron-email-triage-production.up.railway.app`
-- Deployed Next.js frontend to Vercel: `https://heron-email-triage.vercel.app`
+- Deployed FastAPI backend to Railway: `https://heron-email-triage-api.up.railway.app`
+- Deployed Next.js frontend to Vercel: `https://heron-email-triage-liart.vercel.app`
 - Frontend connects to Railway backend via `NEXT_PUBLIC_API_URL` environment variable
 - Full stack now accessible via shareable link — no local setup required for demo
 

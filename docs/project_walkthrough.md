@@ -243,8 +243,8 @@ Next.js + TypeScript + Tailwind CSS:
 
 | Service | Platform | URL |
 |---------|----------|-----|
-| Frontend | Vercel | https://heron-email-triage.vercel.app |
-| Backend API | Railway | https://heron-email-triage-production.up.railway.app |
+| Frontend | Vercel | https://heron-email-triage-liart.vercel.app |
+| Backend API | Railway | https://heron-email-triage-api.up.railway.app |
 | Database | Neon PostgreSQL | Cloud-hosted (eu-west-2) |
 | Vector DB | Qdrant Cloud | Cloud-hosted |
 | Source Code | GitHub (private) | rooparaj369/heron-email-triage |
