@@ -4,7 +4,7 @@
     "value": "Nick",
     "source": "email_body",
     "confidence": 0.95,
-    "notes": null
+    "notes": "Nick is requesting information about remedials for a sash that won't stay open."
   },
   "organisation": null,
   "project": {
@@ -21,43 +21,35 @@
   },
   "reference": null,
   "request_type": "defect_report",
-  "summary": "The customer is reporting an issue with a sash window that won't stay open and is asking for the process for remedials.",
+  "summary": "Nick is reporting an issue with a sash window that won't stay open and is asking for the process for remedials.",
   "requirements": [],
   "deadline": null,
   "defects": [
     {
-      "value": "One of the sashes won\u2019t stay open.",
+      "value": "Sash window won't stay open",
       "source": "email_body",
       "confidence": 0.9,
       "notes": null
     }
   ],
-  "required_action": "Provide the process for handling remedials for the sash window issue.",
+  "required_action": "Provide information on the remedial process for the sash window issue.",
   "missing_information": [
-    "Specific details about the sash window (e.g., dimensions, location)."
+    "Specific details about the sash window needing repair"
   ],
-  "uncertainties": [
-    {
-      "field": "site_address",
-      "issue": "The address is assumed to be the project name.",
-      "suggested_value": "21 Alpha Road",
-      "confidence": 0.8,
-      "human_verification_recommended": true
-    }
-  ],
+  "uncertainties": [],
   "triage": {
     "primary_route": "Remedials / Customer Service",
     "secondary_route": null,
-    "reason": "The customer is reporting a defect with a sash window that won't stay open and is asking for the remedials process, which falls under the Remedials / Customer Service department.",
+    "reason": "The enquiry is about a defect with a sash window that won't stay open, which falls under the Remedials / Customer Service department.",
     "confidence": 0.9,
     "human_review_required": true,
-    "human_review_reason": "The enquiry is missing specific details about the sash window, such as dimensions and location, which are critical for processing the remedial request."
+    "human_review_reason": "The report lacks specific details about the sash window needing repair, which are critical for processing the remedial request."
   },
   "staff_routing": {
     "recommended_staff": "Emma Johnston",
     "role": "Remedials Coordinator",
     "team": "Remedials / Customer Service",
-    "reason": "Emma Johnston specializes in sash windows and handling customer complaints, making her the best fit for addressing the defect report and guiding the customer through the remedials process.",
+    "reason": "Emma specializes in sash windows and handles defects and warranty claims, making her the best fit for this enquiry.",
     "confidence": 0.85
   },
   "attachments_processed": [],

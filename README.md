@@ -17,7 +17,7 @@ This proof-of-concept pipeline ingests customer emails (including photos, scanne
 - **Frontend:** Next.js + TypeScript + Tailwind CSS (deployed on Vercel)
 - **AI:** OpenAI GPT-4o (multimodal extraction + triage reasoning)
 - **Speech:** OpenAI Whisper (voicemail transcription)
-- **Database:** Neon PostgreSQL (persistent storage, audit trail)
+- **Database:** Neon PostgreSQL (persistent storage, upsert-based)
 - **Vector DB:** Qdrant (semantic email similarity search)
 - **PDF Parsing:** PyMuPDF (fitz) for text and embedded image extraction
 - **Schema:** Pydantic v2 (structured output validation)
@@ -26,7 +26,7 @@ This proof-of-concept pipeline ingests customer emails (including photos, scanne
 
 ```bash
 # Clone the repo
-git clone https://github.com/rooparaj96327/heron-email-triage.git
+git clone https://github.com/rooparaj369/heron-email-triage.git
 cd heron-email-triage
 
 # Python backend
@@ -86,7 +86,7 @@ python cli.py --all
 | PDF | `.pdf` | Text extraction + page render for scans |
 | Image | `.jpg`, `.png`, `.gif`, `.webp`, `.bmp` | Direct GPT-4o vision |
 | Audio | `.mp3`, `.wav`, `.m4a`, `.ogg` | Whisper transcription → text extraction |
-| Text | `.txt`, `.eml`, `.html` | Direct text parsing |
+| Text | `.txt`, `.eml`, `.html` | Raw text extraction (`.eml` reads text content, does not decode MIME attachments) |
 
 ## API Endpoints
 
@@ -124,7 +124,7 @@ python cli.py --all
 │   ├── images/
 │   ├── audio/
 │   └── text/
-├── output/                     # Pipeline results (gitignored)
+├── output/                     # Pipeline results (JSON, tracked)
 ├── docs/
 │   ├── exercise_brief.pdf      # Original exercise brief
 │   ├── technical_explanation.md

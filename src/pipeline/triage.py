@@ -131,19 +131,30 @@ def _build_triage_summary(triage_data: EmailTriage) -> str:
 
     if triage_data.requirements:
         parts.append(f"Requirements count: {len(triage_data.requirements)}")
-        for i, req in enumerate(triage_data.requirements[:5], 1):
-            parts.append(f"  Req {i}: {req.description}")
+        for i, req in enumerate(triage_data.requirements, 1):
+            dims = f" [{req.dimensions}]" if req.dimensions else ""
+            conf = f" (confidence: {req.confidence})" if req.confidence and req.confidence < 0.8 else ""
+            parts.append(f"  Req {i}: {req.description}{dims}{conf}")
 
     if triage_data.defects:
         parts.append("Defects reported:")
         for d in triage_data.defects:
             parts.append(f"  - {d.value}")
 
+    if triage_data.deadline:
+        parts.append(f"Deadline: {triage_data.deadline.value}")
+
     if triage_data.required_action:
         parts.append(f"Required action: {triage_data.required_action}")
 
     if triage_data.missing_information:
         parts.append(f"Missing info: {', '.join(triage_data.missing_information)}")
+
+    if triage_data.uncertainties:
+        parts.append("Uncertainties flagged by extraction:")
+        for u in triage_data.uncertainties:
+            flag = " [VERIFY]" if u.human_verification_recommended else ""
+            parts.append(f"  - {u.field}: {u.issue}{flag}")
 
     return "\n".join(parts)
 
@@ -208,12 +219,73 @@ def triage(
     )
 
     if data.get("recommended_staff"):
+        recommended = data["recommended_staff"]
+        staff_lookup = {s["name"]: s for s in staff}
+        staff_names = list(staff_lookup.keys())
+
+        staff_unmatched = False
+        if not staff:
+            staff_unmatched = True
+            print(f"  Warning: Staff directory is empty — cannot validate '{recommended}'.")
+        elif recommended not in staff_names:
+            closest = next((s for s in staff_names if s.lower() in recommended.lower() or recommended.lower() in s.lower()), None)
+            if closest:
+                recommended = closest
+            else:
+                print(f"  Warning: LLM recommended '{recommended}' who is not in staff directory.")
+                staff_unmatched = True
+
+        matched = staff_lookup.get(recommended)
+        role = matched["role"] if matched else data.get("staff_role", "")
+        team = matched["team"] if matched else data.get("staff_team", "")
+
         extraction.staff_routing = StaffRouting(
-            recommended_staff=data["recommended_staff"],
-            role=data.get("staff_role", ""),
-            team=data.get("staff_team", ""),
+            recommended_staff=recommended,
+            role=role,
+            team=team,
             reason=data.get("staff_reason", ""),
-            confidence=data.get("staff_confidence", 0.5),
+            confidence=data.get("staff_confidence", 0.5) if matched else min(data.get("staff_confidence", 0.5), 0.3),
         )
 
+    _enforce_human_review(extraction, staff_unmatched=staff_unmatched if data.get("recommended_staff") else False)
+
     return extraction
+
+
+def _enforce_human_review(extraction: EmailTriage, staff_unmatched: bool = False) -> None:
+    """Code-level enforcement of human review rules — catches cases the LLM misses."""
+    reasons = []
+
+    if staff_unmatched:
+        reasons.append("Recommended staff member not found in staff directory — assignment needs manual review")
+
+    if extraction.uncertainties:
+        high_uncertainty = [u for u in extraction.uncertainties if u.human_verification_recommended]
+        if high_uncertainty:
+            reasons.append(f"{len(high_uncertainty)} field(s) flagged for human verification during extraction")
+
+    if extraction.missing_information and len(extraction.missing_information) >= 2:
+        reasons.append(f"{len(extraction.missing_information)} pieces of missing information identified")
+
+    has_handwritten = any(
+        r.source in ("handwritten_note", "schedule") for r in (extraction.requirements or [])
+    )
+    if has_handwritten:
+        reasons.append("Contains handwritten content requiring verification")
+
+    has_photo_only_defects = (
+        extraction.defects
+        and all(d.source in ("photograph", "attachment") for d in extraction.defects)
+        and not any("written" in (d.notes or "").lower() or "email" in (d.source or "").lower() for d in extraction.defects)
+    )
+    if has_photo_only_defects:
+        reasons.append("Defects reported via photos only, no written description")
+
+    if extraction.triage and extraction.triage.confidence < 0.75:
+        reasons.append(f"Triage routing confidence is low ({extraction.triage.confidence:.2f})")
+
+    if reasons and extraction.triage:
+        extraction.triage.human_review_required = True
+        existing = extraction.triage.human_review_reason or ""
+        new_reason = "; ".join(reasons)
+        extraction.triage.human_review_reason = f"{existing}; {new_reason}".strip("; ") if existing else new_reason

@@ -12,7 +12,7 @@ Heron Joinery receives customer enquiries in many forms: typed emails, informal 
 
 **Assessment criteria:** Understanding & extraction (20%), Standardisation (20%), Triage & reasoning (20%), Difficult inputs (15%), Engineering (15%), Communication (10%).
 
-**Deliverables:** Working prototype, results for all 4 examples, 1-2 page technical explanation, 20-minute demo.
+**Deliverables:** Results for all 4 examples, 1-2 page technical explanation, 10-minute video demo.
 
 ---
 
@@ -47,12 +47,12 @@ Four example emails were provided, each with different challenges:
 | Component | Technology | Purpose |
 |-----------|-----------|---------|
 | Backend | Python + FastAPI | REST API, pipeline orchestration |
-| Frontend | Next.js 16 + TypeScript + Tailwind CSS 4 | Web dashboard for demo |
+| Frontend | Next.js 16 + TypeScript + Tailwind CSS 4 | Web dashboard for video demo |
 | AI Extraction | OpenAI GPT-4o | Multimodal text + image understanding |
 | Speech | OpenAI Whisper | Voicemail/audio transcription |
 | Schema | Pydantic v2 | Structured output validation |
 | PDF Parsing | PyMuPDF (fitz) | Text extraction, page rendering |
-| Database | Neon PostgreSQL | Persistent audit trail |
+| Database | Neon PostgreSQL | Persistent storage (upsert-based) |
 | Vector DB | Qdrant | Semantic email similarity search |
 | Hosting | Vercel (frontend) + Railway (backend) | Live deployment |
 
@@ -65,7 +65,7 @@ Four example emails were provided, each with different challenges:
 Defined the output structure first so all modules target the same shape:
 
 - **`EmailTriage`** — top-level model containing all extracted fields
-- **`RequestType`** — enum with 30 domain-specific types (e.g., `new_quotation`, `defect_report`, `technical_query`, `warranty_claim`, `order_confirmation`)
+- **`RequestType`** — enum with 30 domain-specific types plus `general_enquiry` fallback (31 total, e.g., `new_quotation`, `defect_report`, `technical_query`, `warranty_claim`, `order_confirmation`)
 - **`Department`** — 4 departments from the brief + `MANUAL_TRIAGE` fallback
 - **`ExtractedItem`** — value + source + confidence score
 - **`Requirement`** — description, dimensions, quantity, material, finish, opening direction
@@ -73,7 +73,7 @@ Defined the output structure first so all modules target the same shape:
 - **`TriageResult`** — primary route, secondary route, reason, confidence, human review
 - **`StaffRouting`** — recommended staff, role, team, reason, confidence
 
-Every extracted field carries:
+Key extracted fields carry:
 - A **confidence score** (0.0–1.0)
 - A **source attribution** (email_body, photograph, handwritten_note, schedule, voicemail)
 
@@ -98,12 +98,21 @@ The system detects file type and routes to the appropriate handler:
 First GPT-4o call — reads and understands the email:
 
 - Sends email text + images together as multimodal content
-- System prompt frames this as an "authorised business workflow" — this prevents GPT-4o's content filters from refusing to process what looks like personal correspondence
+- System prompt frames this as an "authorised business workflow" — this reduces GPT-4o content filter refusals when processing what looks like personal correspondence (a text-only fallback handles remaining cases)
 - Prompt includes joinery terminology guide: "dorsets" = doorsets, "cill" = sill, "astrigals" = astragals, "plant ons" = applied mouldings, "doorblanks" = unglazed door blanks
 - Uses `response_format: json_object` to enforce JSON output
 - Response is validated against the Pydantic schema
 
-**Fallback:** If GPT-4o refuses the multimodal request (content filter), retries with text-only input.
+**Key prompt rules** (prompt-instructed, best-effort — LLM output is non-deterministic):
+- Extract EACH item from handwritten schedules as a separate requirement with actual dimensions — never summarise as "Various"
+- Handwritten values carry reduced confidence (0.5–0.7, never above 0.75) with verification notes
+- Known Heron staff and exercise contacts are listed to prevent misidentification as customers
+- All reference numbers are captured; multiple refs are combined with " / "
+- General specifications (thickness, mouldings, thresholds) extracted as a separate requirement entry
+
+**Fallback:** If GPT-4o refuses the multimodal request (content filter), retries with text-only input. The result records the content loss as an uncertainty with `human_verification_recommended: true`.
+
+**Image cap:** When more than 15 images are found (e.g. Heron_4 with ~50 door photos), the excess is dropped and recorded as an uncertainty in the result, so reviewers know some attachments were not processed.
 
 ### Step 5.4 — Triage & Routing (`src/pipeline/triage.py`)
 
@@ -113,18 +122,17 @@ Second GPT-4o call — routes the enquiry:
 - Also receives department descriptions and the full staff directory
 - Routes by **intent**, not keywords — "the sash won't stay up" goes to Remedials even without the word "defect"
 
-**Human review is flagged when:**
-- Critical information is missing (dimensions, quantities, specifications)
-- Input includes handwriting or photos where confidence is uncertain
-- Defects are reported only via photos with no written description
-- The request could go to multiple departments with similar confidence
-- Customer appears frustrated or mentions a complaint
+**Human review flagging** has two layers:
 
-**Staff directory** is loaded from `config/staff_directory.json`. Changing the file changes routing — no code changes needed.
+*Prompt-instructed (best-effort):* The triage prompt tells GPT-4o to flag human review when critical info is missing, input includes handwriting/photos, defects are photo-only, routing is ambiguous, or the customer seems frustrated.
+
+*Code-enforced (guaranteed):* `_enforce_human_review()` runs after every triage call and appends additional reasons when it detects: extraction uncertainties flagged for verification, 2+ pieces of missing information, handwritten source content, photo-only defects without written description, low-confidence routing (<0.75), or an unmatched staff recommendation.
+
+**Staff routing:** Staff directory is loaded from `config/staff_directory.json`. Recommended names are matched against the directory; matched staff have their role and team pulled from the directory rather than trusting the LLM output. Unmatched names trigger mandatory human review with reduced confidence. Changing the file changes routing — no code changes needed.
 
 ### Step 5.5 — Storage
 
-- **Neon PostgreSQL:** Every processed result is saved with full JSON data, creating an audit trail. Tables: `email_records`, `staff_members`.
+- **Neon PostgreSQL:** Every processed result is saved with full JSON data via upsert — reprocessing an email overwrites the previous result rather than appending. Tables: `email_records`, `staff_members`.
 - **Qdrant Vector DB:** Each email's summary is embedded using `text-embedding-3-small` (1536 dimensions) and stored for semantic similarity search. Query "sash window repair" returns the most similar past enquiries.
 
 ---
@@ -160,7 +168,7 @@ Graceful fallbacks if Neon or Qdrant are unavailable — the pipeline still work
 Next.js + TypeScript + Tailwind CSS:
 
 - Example email buttons (click to process)
-- Multi-format file upload (drag and drop PDF, images, audio, text)
+- Multi-format file upload (PDF, images, audio, text via file picker)
 - Results display with triage routing cards, confidence badges, requirements list, uncertainties panel
 - Raw JSON view for debugging
 
@@ -196,7 +204,7 @@ Next.js + TypeScript + Tailwind CSS:
 
 **Problem:** Heron_3 extracted "Emma" as the customer, but Emma is actually Emma Johnston — an internal Heron staff member being addressed. The real customer is not identified by name. Similarly, Heron_2 initially extracted Joseph Rafferty (the exercise contact at Ulster University) as the customer.
 
-**Status:** Known limitation. In production, a validation step would cross-reference extracted names against the staff directory to catch internal names being misidentified as customers.
+**Solution:** Added a "Known Heron staff" list to the extraction prompt with explicit instructions: "The CUSTOMER is the external person or company requesting work — do NOT confuse internal Heron staff, forwarding contacts, or exercise contacts with customers." The prompt now sets customer to null with a note when the customer cannot be identified, rather than guessing.
 
 ### 7.6 — Qdrant null field crash
 
@@ -239,7 +247,7 @@ Next.js + TypeScript + Tailwind CSS:
 | Backend API | Railway | https://heron-email-triage-production.up.railway.app |
 | Database | Neon PostgreSQL | Cloud-hosted (eu-west-2) |
 | Vector DB | Qdrant Cloud | Cloud-hosted |
-| Source Code | GitHub (private) | rooparaj96327/heron-email-triage |
+| Source Code | GitHub (private) | rooparaj369/heron-email-triage |
 
 ---
 
@@ -247,20 +255,20 @@ Next.js + TypeScript + Tailwind CSS:
 
 | Email | Request Type | Route | Staff | Human Review | Reason |
 |-------|-------------|-------|-------|-------------|--------|
-| Heron_1 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Missing specific details about the sash issue |
+| Heron_1 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Missing specific details about the sash needing repair |
 | Heron_2 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Missing tenant details for engineer visit |
-| Heron_3 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Photos only, no written description, no site address |
-| Heron_4 | new_quotation | Estimating / Commercial | Mark Crilly | Yes | Missing finish details, handwritten dimensions need verification |
+| Heron_3 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Photos only, no written description, missing critical info |
+| Heron_4 | new_quotation | Estimating / Commercial | Mark Crilly | Yes | 21 doors + general spec extracted, handwritten values flagged for verification |
 
 ---
 
 ## 11. Limitations
 
-- **API latency:** 10-30 seconds per email (2 GPT-4o calls)
-- **Cost:** ~£0.03-0.10 per email depending on image count
+- **API latency:** Estimated 10-30 seconds per email (2 GPT-4o calls, varies with image count)
+- **Cost:** Estimated ~£0.03-0.10 per email depending on image count
 - **Hallucination risk:** Mitigated by confidence scoring and uncertainty flagging, not eliminated
 - **Small evaluation set:** 4 emails demonstrate the concept but don't prove production accuracy
-- **Customer identification:** System can confuse email recipients/internal staff with customers
+- **Customer identification:** Mitigated by staff exclusion list in prompt, but could still misidentify unfamiliar internal names
 - **Attachment coverage:** PDF and images only — no Word documents, spreadsheets, or technical drawings yet
 
 ---
@@ -271,5 +279,5 @@ Next.js + TypeScript + Tailwind CSS:
 2. **Feedback loop** — staff corrections improve future extraction and routing
 3. **Batch processing** — queue-based processing for high-volume periods
 4. **Cost optimisation** — GPT-4o-mini for simple text emails, GPT-4o for images/handwriting
-5. **Larger evaluation set** — more email types to validate the 30 request type categories
+5. **Larger evaluation set** — more email types to validate the 31 request type categories
 6. **Staff directory validation** — cross-reference extracted names against staff list to prevent misidentification

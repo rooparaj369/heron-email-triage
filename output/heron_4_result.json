@@ -1,17 +1,7 @@
 {
   "email_id": "Heron_4",
-  "customer": {
-    "value": "Shane McLaughlin",
-    "source": "email_body",
-    "confidence": 0.95,
-    "notes": null
-  },
-  "organisation": {
-    "value": "Heron Joinery",
-    "source": "email_body",
-    "confidence": 0.9,
-    "notes": null
-  },
+  "customer": null,
+  "organisation": null,
   "project": {
     "value": "Murray Cottages",
     "source": "email_body",
@@ -31,48 +21,287 @@
     "notes": null
   },
   "request_type": "new_quotation",
-  "summary": "Request for a quotation for 21 doorsets for Murray Cottages, with specific requirements for doorblanks, frames, and fittings.",
+  "summary": "Shane McLaughlin from Heron Joinery is requesting a quotation for 21 doorsets for Murray Cottages. The doors are to be doorblanks with frames in Redwood, no cill, low threshold, and fitted with AV4 Heritage and Letter Plate. Glass panes and astrigals are as per photos.",
   "requirements": [
     {
-      "description": "21 doorsets, all doorblanks, frame in Redwood, no cill, low threshold, 44mm mill panel, AV4 Heritage and Letter Plate, 45x25 solid hardwood plant ons, glass panes and astrigals as per photos.",
-      "dimensions": null,
-      "quantity": "21",
+      "description": "Doorset No 1",
+      "dimensions": "1090 x 2110",
+      "quantity": "1",
       "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 2 (No Number)",
+      "dimensions": "1080 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 3",
+      "dimensions": "1020 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 4",
+      "dimensions": "1020 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 5",
+      "dimensions": "1090 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 6",
+      "dimensions": "1090 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 7",
+      "dimensions": "1020 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 8",
+      "dimensions": "1020 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 9",
+      "dimensions": "1010 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 10",
+      "dimensions": "1020 x 2120",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 11",
+      "dimensions": "1090 x 2120",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 12",
+      "dimensions": "1090 x 2120",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 12B",
+      "dimensions": "1090 x 2120",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 13",
+      "dimensions": "1020 x 2060",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 14",
+      "dimensions": "1020 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 15",
+      "dimensions": "1090 x 2120",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 16",
+      "dimensions": "1090 x 2120",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 17",
+      "dimensions": "1020 x 2100",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 18",
+      "dimensions": "1010 x 2110",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 19",
+      "dimensions": "1090 x 2110",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "RH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "Doorset No 20",
+      "dimensions": "1090 x 2120",
+      "quantity": "1",
+      "material": "Redwood",
+      "finish": null,
+      "opening_direction": "LH",
+      "source": "handwritten_note",
+      "confidence": 0.7,
+      "notes": "Handwritten value \u2014 verify against original schedule"
+    },
+    {
+      "description": "General specification: 44mm door thickness, AV4 Heritage and Letter Plate, 45x25 solid hardwood plant ons, no cill, low threshold",
+      "dimensions": null,
+      "quantity": null,
+      "material": null,
       "finish": null,
       "opening_direction": null,
       "source": "email_body",
       "confidence": 0.9,
-      "notes": "Specific details for each door are in the handwritten note."
+      "notes": null
     }
   ],
   "deadline": null,
   "defects": [],
   "required_action": "Provide a quotation for the specified doorsets.",
   "missing_information": [
-    "Deadline for quotation"
+    "Customer contact details",
+    "41 image(s) from attachments were not processed due to the 15-image cap"
   ],
   "uncertainties": [
     {
-      "field": "dimensions",
-      "issue": "Specific dimensions for each door are listed in the handwritten note, but verification is recommended.",
+      "field": "customer",
+      "issue": "Customer not identifiable from the email content.",
       "suggested_value": null,
-      "confidence": 0.7,
+      "confidence": 0.6,
+      "human_verification_recommended": true
+    },
+    {
+      "field": "attachments_processed",
+      "issue": "Image cap reached: 56 images found but only 15 processed. 41 image(s) from later attachments were not sent to the LLM.",
+      "suggested_value": null,
+      "confidence": 0.0,
       "human_verification_recommended": true
     }
   ],
   "triage": {
     "primary_route": "Estimating / Commercial",
-    "secondary_route": null,
-    "reason": "The enquiry is primarily about obtaining a quotation for doorsets, which falls under the Estimating / Commercial department.",
+    "secondary_route": "Technical / Design",
+    "reason": "The primary intent is to request a quotation for doorsets, which falls under the Estimating / Commercial department. However, the technical specifications and dimensions suggest a secondary involvement from Technical / Design.",
     "confidence": 0.9,
     "human_review_required": true,
-    "human_review_reason": "The deadline for the quotation is missing, which is critical information for processing the request."
+    "human_review_reason": "The email includes missing customer contact details and unprocessed images due to the image cap, which may contain critical information for the quotation.; 2 field(s) flagged for human verification during extraction; 2 pieces of missing information identified; Contains handwritten content requiring verification"
   },
   "staff_routing": {
     "recommended_staff": "Mark Crilly",
     "role": "Senior Estimator",
     "team": "Estimating / Commercial",
-    "reason": "Mark Crilly specializes in doors and doorsets, making him the best fit for providing a quotation for the specified doorsets.",
+    "reason": "Mark Crilly is best suited for handling quotations and pricing for doorsets, especially for large residential projects like Murray Cottages.",
     "confidence": 0.85
   },
   "attachments_processed": [

@@ -1,54 +1,54 @@
 {
   "email_id": "Heron_3",
-  "customer": {
-    "value": "Emma",
-    "source": "email_body",
-    "confidence": 0.95,
-    "notes": null
-  },
+  "customer": null,
   "organisation": null,
   "project": null,
   "site_address": null,
   "reference": null,
   "request_type": "defect_report",
-  "summary": "The customer has sent images of defects and is requesting availability for the remedial team.",
+  "summary": "Shane McLaughlin forwarded images from a customer showing defects in joinery work. He is requesting availability for the remedial team to address these issues.",
   "requirements": [],
   "deadline": null,
   "defects": [
     {
-      "value": "Images show scratches, holes, and installation issues.",
+      "value": "Scratch on window frame",
+      "source": "photograph",
+      "confidence": 0.9,
+      "notes": null
+    },
+    {
+      "value": "Holes and damage on frame",
+      "source": "photograph",
+      "confidence": 0.9,
+      "notes": null
+    },
+    {
+      "value": "Damage at the bottom of the frame",
       "source": "photograph",
       "confidence": 0.9,
       "notes": null
     }
   ],
-  "required_action": "Check availability for the remedial team to address the defects.",
+  "required_action": "Coordinate with the remedial team to address the defects shown in the images.",
   "missing_information": [
+    "Customer identity",
     "Site address",
     "Specific details of the defects"
   ],
-  "uncertainties": [
-    {
-      "field": "defects",
-      "issue": "Exact nature and extent of defects are unclear from images alone.",
-      "suggested_value": null,
-      "confidence": 0.6,
-      "human_verification_recommended": true
-    }
-  ],
+  "uncertainties": [],
   "triage": {
     "primary_route": "Remedials / Customer Service",
     "secondary_route": null,
-    "reason": "The enquiry is primarily about defects and requires the remedial team to address the issues reported in the images.",
+    "reason": "The enquiry is primarily about defects in joinery work that require remedial action, which falls under the Remedials / Customer Service department.",
     "confidence": 0.9,
     "human_review_required": true,
-    "human_review_reason": "The report is based on images without a written description, and critical information such as site address and specific defect details are missing."
+    "human_review_reason": "The report is based on images without a written description, and critical information such as customer identity and site address is missing.; 3 pieces of missing information identified; Defects reported via photos only, no written description"
   },
   "staff_routing": {
     "recommended_staff": "Emma Johnston",
     "role": "Remedials Coordinator",
     "team": "Remedials / Customer Service",
-    "reason": "Emma Johnston specializes in handling defects, warranty claims, and coordinating site visits, making her the best fit for this enquiry.",
+    "reason": "Emma Johnston specializes in handling defects, warranty claims, and coordinating repairs, making her the best fit for addressing the reported issues.",
     "confidence": 0.85
   },
   "attachments_processed": [

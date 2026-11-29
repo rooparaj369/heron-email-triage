@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Heron Email Triage — Frontend Dashboard
 
-## Getting Started
+Next.js 16 + TypeScript + Tailwind CSS 4 dashboard for the Heron Email Triage pipeline.
 
-First, run the development server:
+## What It Does
+
+- **Example email buttons** — click to process any of the 4 bundled test emails
+- **File upload** — upload PDF, images, audio, or text files for processing
+- **Results display** — triage routing cards, confidence badges, requirements list, uncertainties panel
+- **Raw JSON view** — full structured output for debugging
+
+## Setup
+
+```bash
+npm install
+```
+
+Create `.env.local`:
+```
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Opens at http://localhost:3000. Requires the backend API running at the URL specified in `.env.local`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Backend Connection
 
-To learn more about Next.js, take a look at the following resources:
+The dashboard connects to the FastAPI backend via `NEXT_PUBLIC_API_URL`. For local development, run:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd ../src
+uvicorn api:app --reload
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For the deployed version, the frontend at Vercel connects to the Railway-hosted backend.
 
-## Deploy on Vercel
+## Limitations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- File upload uses a file picker (no drag-and-drop)
+- Single file upload per request
+- Processing takes approximately 10–30 seconds per email (2 GPT-4o API calls)

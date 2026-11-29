@@ -279,7 +279,12 @@ def _ingest_pdf(email_path: Path) -> IngestedEmail:
                 all_images.append(img)
 
     if len(all_images) > MAX_TOTAL_IMAGES:
+        dropped_count = len(all_images) - MAX_TOTAL_IMAGES
+        print(f"  Warning: {len(all_images)} images found, capped at {MAX_TOTAL_IMAGES}. {dropped_count} image(s) dropped.")
         all_images = all_images[:MAX_TOTAL_IMAGES]
+        metadata["images_truncated"] = True
+        metadata["images_total_found"] = len(all_images) + dropped_count
+        metadata["images_dropped"] = dropped_count
 
     return IngestedEmail(
         email_id=email_id,

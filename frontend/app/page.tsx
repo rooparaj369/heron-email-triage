@@ -195,7 +195,7 @@ export default function Home() {
               <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:border-blue-400 dark:hover:border-blue-500 transition-colors">
                 <div className="text-center">
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Drop a file here or click to upload
+                    Click to choose a file
                   </p>
                   <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
                     PDF, images, audio, or text

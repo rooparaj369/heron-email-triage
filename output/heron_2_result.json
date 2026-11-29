@@ -1,17 +1,7 @@
 {
   "email_id": "Heron_2",
-  "customer": {
-    "value": "Joseph Rafferty",
-    "source": "email_body",
-    "confidence": 0.95,
-    "notes": null
-  },
-  "organisation": {
-    "value": "Ulster University",
-    "source": "email_body",
-    "confidence": 0.9,
-    "notes": null
-  },
+  "customer": null,
+  "organisation": null,
   "project": {
     "value": "W1 Lounge",
     "source": "email_body",
@@ -25,26 +15,26 @@
     "notes": null
   },
   "reference": {
-    "value": "WA260492 126671-168 ERC",
+    "value": "WA260492 / 126671-168 ERC",
     "source": "email_body",
     "confidence": 0.9,
     "notes": null
   },
   "request_type": "defect_report",
-  "summary": "The top sash of a window is not staying up. The customer is asking for recommendations to fix it on site or if tenant details are needed for a service engineer visit.",
+  "summary": "The top sash of a window at the W1 Lounge is not staying up. The weights have not been removed during installation. The customer is seeking advice on fixing this on-site or arranging for a service engineer.",
   "requirements": [],
   "deadline": null,
   "defects": [
     {
-      "value": "Top sash is not staying up.",
+      "value": "Top sash not staying up",
       "source": "email_body",
       "confidence": 0.9,
       "notes": null
     }
   ],
-  "required_action": "Provide recommendations for fixing the sash on site or arrange for a service engineer visit.",
+  "required_action": "Provide advice on fixing the sash on-site or arrange for a service engineer to visit.",
   "missing_information": [
-    "Tenant details if a service engineer visit is needed."
+    "Tenant details for arranging a service engineer visit"
   ],
   "uncertainties": [],
   "triage": {
@@ -53,13 +43,13 @@
     "reason": "The enquiry is about a defect with a window sash not staying up, which falls under defects and repairs handled by the Remedials / Customer Service department.",
     "confidence": 0.9,
     "human_review_required": true,
-    "human_review_reason": "The enquiry mentions a defect and requires tenant details for a service engineer visit, which are missing."
+    "human_review_reason": "The enquiry mentions a defect report and requires arranging a service engineer visit, but tenant details are missing, which are critical for scheduling."
   },
   "staff_routing": {
     "recommended_staff": "Emma Johnston",
     "role": "Remedials Coordinator",
     "team": "Remedials / Customer Service",
-    "reason": "Emma Johnston specializes in sash windows and customer complaints, making her the best fit for handling defect reports and arranging site visits.",
+    "reason": "Emma Johnston specializes in defects, warranty claims, and repairs, making her the best fit for handling this defect report.",
     "confidence": 0.85
   },
   "attachments_processed": [

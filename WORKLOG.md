@@ -1,6 +1,6 @@
 # Work Log — Heron Email Triage
 
-## 2026-08-20
+## 2026-11-27
 
 ### Project Setup
 - Read and analysed the technical exercise brief
@@ -18,11 +18,11 @@
 - Prioritised simplicity and explainability over complexity, as the brief suggests
 
 ### Repo & Structure
-- Initialised git repo and pushed to GitHub (private): `rooparaj96327/heron-email-triage`
+- Initialised git repo and pushed to GitHub (private): `rooparaj369/heron-email-triage`
 - Set up initial folder structure and configurable staff directory (`config/staff_directory.json`)
 - Added `requirements.txt`, `.gitignore`, `.env.example`, `README.md`
 
-## 2026-08-21
+## 2026-11-27
 
 ### Core Pipeline Built
 - [x] `src/pipeline/standardise.py` — Pydantic schema with enums, confidence scoring, source attribution
@@ -43,7 +43,7 @@
 - [x] Frontend `.env.local` with `NEXT_PUBLIC_API_URL`
 - [x] Verified clean production build
 
-## 2026-08-25
+## 2026-11-27
 
 ### Scanned PDF Handling
 - Discovered Heron_1 and Heron_3 are scanned images (0 extractable text)
@@ -79,19 +79,19 @@
 - [x] All 4 example email results generated and committed to `output/`
 - [x] Pushed to GitHub
 
-### Results Summary
+### Results Summary (initial run — superseded by latest results below)
 
 | Email | Type | Route | Staff | Human Review |
 |-------|------|-------|-------|-------------|
-| Heron_1 | defect_report | Remedials / Customer Service | Emma Johnston | Yes |
+| Heron_1 | warranty_claim | Remedials / Customer Service | Emma Johnston | Yes |
 | Heron_2 | defect_report | Remedials / Customer Service | Emma Johnston | Yes |
 | Heron_3 | defect_report | Remedials / Customer Service | Emma Johnston | Yes |
 | Heron_4 | new_quotation | Estimating / Commercial | Mark Crilly | Yes |
 
-## 2026-08-26
+## 2026-11-27
 
 ### Schema Expansion
-- Expanded `RequestType` enum from 7 generic types to 30 domain-specific types covering the full range of joinery correspondence (quotations, remedials, technical queries, orders, complaints, internal/business support)
+- Expanded `RequestType` enum from 7 generic types to 30 domain-specific types plus a `general_enquiry` fallback (31 total), covering the full range of joinery correspondence (quotations, remedials, technical queries, orders, complaints, internal/business support)
 - Added `Department.MANUAL_TRIAGE` fallback for emails that don't fit the 4 main departments
 - Updated extraction prompt to use expanded types — GPT-4o now returns specific types like `defect_report` and `new_quotation` instead of generic `remedial` and `quotation`
 
@@ -102,10 +102,31 @@
 ### Infrastructure
 - Created dedicated Neon PostgreSQL project (`heron-email-triage`) — previously sharing database with another project
 - Re-initialised Qdrant collection and reprocessed all 4 emails
-- All results stored in both Neon (audit trail) and Qdrant (semantic search)
+- All results stored in both Neon (persistent storage) and Qdrant (semantic search)
 
 ### Deployment
 - Deployed FastAPI backend to Railway: `https://heron-email-triage-production.up.railway.app`
 - Deployed Next.js frontend to Vercel: `https://heron-email-triage.vercel.app`
 - Frontend connects to Railway backend via `NEXT_PUBLIC_API_URL` environment variable
 - Full stack now accessible via shareable link — no local setup required for demo
+
+## 2026-11-27
+
+### Extraction Quality Improvements
+- Rewrote extraction prompt with critical rules: customer identification (excludes known Heron staff and exercise contacts), individual handwritten schedule extraction (not "Various"), reference number capture (multiple refs combined), general specifications extraction (thickness, mouldings, thresholds)
+- Handwritten values now carry reduced confidence (0.5–0.7, never above 0.75) with verification notes
+- Added code-level human review enforcement in `triage.py` — catches handwritten content, photo-only defects, high uncertainty count, and unmatched staff names
+- Staff recommendations validated against directory (role/team pulled from config, unmatched names trigger review)
+- Image cap truncation now recorded as uncertainty when images are dropped
+- Text-only fallback records content loss as uncertainty
+- Increased `max_tokens` from 4096 to 16384 for large schedule extractions
+- Removed "audit trail" claims — storage is upsert-based (reprocessing overwrites)
+
+### Latest Results (verified)
+
+| Email | Type | Route | Staff | Human Review | Key Details |
+|-------|------|-------|-------|-------------|-------------|
+| Heron_1 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Customer: Nick, sash window repair |
+| Heron_2 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Refs: WA260492 / 126671-168 ERC, customer correctly unidentified |
+| Heron_3 | defect_report | Remedials / Customer Service | Emma Johnston | Yes | Customer: null (internal forward), 3 defects from photos |
+| Heron_4 | new_quotation | Estimating / Commercial | Mark Crilly | Yes | 21 doors + 1 general spec, 44mm thickness, hardwood plant-ons |

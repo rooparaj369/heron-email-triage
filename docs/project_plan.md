@@ -2,9 +2,9 @@
 
 ## Context
 
-Heron Joinery receives customer enquiries in varied formats — typed emails, photos, handwritten notes, scanned documents, and voicemails. This project builds a proof-of-concept AI pipeline that ingests these inputs, extracts structured requirements, and routes them to the appropriate department and staff member. It's a technical exercise for a job interview with a 20-minute demo.
+Heron Joinery receives customer enquiries in varied formats — typed emails, photos, handwritten notes, scanned documents, and voicemails. This project builds a proof-of-concept AI pipeline that ingests these inputs, extracts structured requirements, and routes them to the appropriate department and staff member. It's a technical exercise with a 10-minute video demo.
 
-**Current state:** All phases complete. Pipeline processes all 4 example emails and produces structured, triaged output via CLI, REST API, and web dashboard.
+**Current state:** Pipeline implementation complete. All 4 example emails processed with structured, triaged output via CLI, REST API, and web dashboard. Handwritten schedule extraction is prompt-driven and subject to LLM non-determinism — results carry verification flags.
 
 **Architecture:** Python (FastAPI) backend + Next.js frontend + OpenAI GPT-4o + Neon PostgreSQL + Qdrant vector DB.
 
@@ -23,14 +23,14 @@ Heron Joinery receives customer enquiries in varied formats — typed emails, ph
 - PDF: text extraction via PyMuPDF + full-page renders for scanned documents
 - Images: direct loading for GPT-4o vision (WhatsApp photos, handwritten notes)
 - Audio: OpenAI Whisper transcription for voicemails
-- Text: plain text and .eml parsing
+- Text: plain text and .eml raw text extraction (does not decode MIME attachments)
 - Auto-discovers attachments via naming conventions
 - Prioritises smaller attachments (schedules) over large photo PDFs
 
 ### Step 3 — LLM Extraction (`src/pipeline/extract.py`)
 - OpenAI GPT-4o with multimodal content (text + images)
 - Domain-aware prompt with joinery terminology
-- Confidence scoring (0.0–1.0) on every extracted field
+- Confidence scoring (0.0–1.0) on key extracted fields
 - Source attribution (email_body, photograph, handwritten_note, etc.)
 - Fallback to text-only if vision request is refused
 
@@ -64,17 +64,20 @@ Heron Joinery receives customer enquiries in varied formats — typed emails, ph
 
 ---
 
-## Phase 3: Results & Documentation — COMPLETE
+## Phase 3: Results & Documentation — IN PROGRESS
 
 ### Step 8 — Process All Examples
 - All 4 example emails processed and results saved to `output/`
-- Heron_4 (complex, multi-attachment, handwriting) extracts door schedule
+- Heron_4 (complex, multi-attachment, handwriting) extracts door schedule with verification flags
 
 ### Step 9 — Documentation
-- `docs/technical_explanation.md` — architecture, AI vs rules-based, limitations
+- `docs/technical_explanation.md` — architecture, AI vs rules-based, limitations (~1.5 pages)
 - `docs/explainer.html` — visual pipeline explainer
 - `README.md` — setup, usage, API reference, project structure
 - `WORKLOG.md` — chronological progress log
+
+### Step 10 — Video Demo
+- ~10-minute walkthrough of the pipeline, dashboard, and results
 
 ---
 
