@@ -63,7 +63,7 @@ function ConfidenceBadge({ confidence }: { confidence: number }) {
   const pct = Math.round(confidence * 100);
   const color =
     pct >= 80
-      ? "bg-emerald-100 text-emerald-700"
+      ? "bg-heron-100 text-heron-700"
       : pct >= 60
         ? "bg-amber-100 text-amber-700"
         : "bg-red-100 text-red-700";
@@ -153,22 +153,22 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50">
+    <div className="min-h-screen bg-gradient-to-br from-heron-50 via-white to-green-50">
       {/* Header */}
-      <header className="bg-emerald-800 text-white shadow-lg">
+      <header className="bg-heron-800 text-white shadow-lg">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center">
-              <svg className="w-6 h-6 text-emerald-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-6 h-6 text-heron-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight">
                 Heron Joinery
-                <span className="font-normal text-emerald-200 ml-2">Email Triage</span>
+                <span className="font-normal text-heron-300 ml-2">Email Triage</span>
               </h1>
-              <p className="text-xs text-emerald-300">
+              <p className="text-xs text-heron-200/70">
                 AI-assisted extraction and requirements routing
               </p>
             </div>
@@ -177,7 +177,7 @@ export default function Home() {
             href={`${API_BASE}/docs`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-emerald-200 hover:text-white border border-emerald-600 hover:border-emerald-400 px-4 py-2 rounded-lg transition-colors"
+            className="text-sm text-heron-200 hover:text-white border border-heron-600 hover:border-heron-400 px-4 py-2 rounded-lg transition-colors"
           >
             API Docs
           </a>
@@ -197,14 +197,14 @@ export default function Home() {
                     disabled={loading}
                     className={`w-full text-left px-4 py-3 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                       activeEmail === email.name
-                        ? "border-emerald-400 bg-emerald-50 shadow-sm"
-                        : "border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/50"
+                        ? "border-heron-400 bg-heron-50 shadow-sm"
+                        : "border-gray-200 hover:border-heron-300 hover:bg-heron-50/50"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-sm text-gray-800">{email.name}</span>
                       {activeEmail === email.name && result && (
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                        <span className="w-2 h-2 rounded-full bg-heron-400" />
                       )}
                     </div>
                     <div className="text-xs text-gray-500 mt-0.5">{email.label}</div>
@@ -215,12 +215,12 @@ export default function Home() {
             </SectionCard>
 
             <SectionCard title="Upload Input">
-              <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-emerald-400 hover:bg-emerald-50/30 transition-colors group">
+              <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-heron-400 hover:bg-heron-50/30 transition-colors group">
                 <div className="text-center">
-                  <svg className="w-6 h-6 mx-auto text-gray-400 group-hover:text-emerald-500 transition-colors mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <svg className="w-6 h-6 mx-auto text-gray-400 group-hover:text-heron-500 transition-colors mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                   </svg>
-                  <p className="text-sm text-gray-500 group-hover:text-emerald-600">
+                  <p className="text-sm text-gray-500 group-hover:text-heron-600">
                     Click to choose a file
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">
@@ -241,10 +241,10 @@ export default function Home() {
             </SectionCard>
 
             {loading && (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 shadow-sm">
+              <div className="bg-heron-50 border border-heron-200 rounded-xl p-4 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="animate-spin h-4 w-4 border-2 border-emerald-600 border-t-transparent rounded-full" />
-                  <span className="text-sm text-emerald-700 font-medium">{step}</span>
+                  <div className="animate-spin h-4 w-4 border-2 border-heron-600 border-t-transparent rounded-full" />
+                  <span className="text-sm text-heron-700 font-medium">{step}</span>
                 </div>
               </div>
             )}
@@ -274,29 +274,29 @@ export default function Home() {
                 {/* Triage routing */}
                 {result.triage && (
                   <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-emerald-800 px-5 py-4">
-                      <h2 className="text-xs font-bold text-emerald-200 uppercase tracking-wider mb-3">
+                    <div className="bg-heron-800 px-5 py-4">
+                      <h2 className="text-xs font-bold text-heron-300 uppercase tracking-wider mb-3">
                         Triage Routing
                       </h2>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="bg-white/10 backdrop-blur rounded-lg p-4">
-                          <div className="text-xs text-emerald-300 font-medium mb-1">Primary Route</div>
+                          <div className="text-xs text-heron-300 font-medium mb-1">Primary Route</div>
                           <div className="text-lg font-bold text-white">
                             {result.triage.primary_route}
                           </div>
                           <div className="mt-1">
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 font-semibold">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-heron-400/30 text-heron-200 font-semibold">
                               {Math.round(result.triage.confidence * 100)}%
                             </span>
                           </div>
                         </div>
                         {result.staff_routing && (
                           <div className="bg-white/10 backdrop-blur rounded-lg p-4">
-                            <div className="text-xs text-emerald-300 font-medium mb-1">Assigned Staff</div>
+                            <div className="text-xs text-heron-300 font-medium mb-1">Assigned Staff</div>
                             <div className="text-lg font-bold text-white">
                               {result.staff_routing.recommended_staff}
                             </div>
-                            <div className="text-xs text-emerald-300 mt-0.5">
+                            <div className="text-xs text-heron-300 mt-0.5">
                               {result.staff_routing.role}
                             </div>
                           </div>
@@ -373,11 +373,11 @@ export default function Home() {
                       {result.requirements.map((req, i) => (
                         <div
                           key={i}
-                          className="bg-gray-50 rounded-lg p-3 hover:bg-emerald-50/50 transition-colors"
+                          className="bg-gray-50 rounded-lg p-3 hover:bg-heron-50/50 transition-colors"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-start gap-2">
-                              <span className="text-xs font-bold text-emerald-700 bg-emerald-100 rounded px-1.5 py-0.5 mt-0.5">
+                              <span className="text-xs font-bold text-heron-700 bg-heron-100 rounded px-1.5 py-0.5 mt-0.5">
                                 {i + 1}
                               </span>
                               <span className="text-sm font-medium text-gray-800">
@@ -407,7 +407,7 @@ export default function Home() {
                                 {req.opening_direction}
                               </span>
                             )}
-                            <span className="text-xs bg-emerald-50 border border-emerald-200 rounded px-2 py-0.5 text-emerald-600 capitalize">
+                            <span className="text-xs bg-heron-50 border border-heron-200 rounded px-2 py-0.5 text-heron-600 capitalize">
                               {req.source.replace("_", " ")}
                             </span>
                           </div>
@@ -490,7 +490,7 @@ export default function Home() {
                   <summary className="px-5 py-3 bg-gray-50/50 text-xs font-bold text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition-colors">
                     Raw JSON Output
                   </summary>
-                  <pre className="p-5 text-xs bg-gray-900 text-emerald-400 overflow-x-auto leading-relaxed">
+                  <pre className="p-5 text-xs bg-gray-900 text-heron-400 overflow-x-auto leading-relaxed">
                     {JSON.stringify(result, null, 2)}
                   </pre>
                 </details>

@@ -10,6 +10,16 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-heron-50: #f4f9e7;
+  --color-heron-100: #e6f2c6;
+  --color-heron-200: #c8e285;
+  --color-heron-300: #a9cf4a;
+  --color-heron-400: #95C122;
+  --color-heron-500: #87A428;
+  --color-heron-600: #6C8B2C;
+  --color-heron-700: #566f23;
+  --color-heron-800: #404C1D;
+  --color-heron-900: #2d3514;
 }
 
 @media (prefers-color-scheme: dark) {
