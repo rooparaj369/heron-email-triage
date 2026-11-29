@@ -142,13 +142,16 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <header className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
-              Heron Email Triage
-            </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              AI-assisted email triage and requirements extraction
-            </p>
+          <div className="flex items-center gap-4">
+            <img src="/heron-logo.svg" alt="Heron Joinery" className="h-10 w-auto" />
+            <div>
+              <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+                Heron Email Triage
+              </h1>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                AI-assisted email triage and requirements extraction
+              </p>
+            </div>
           </div>
           <a
             href={`${API_BASE}/docs`}
