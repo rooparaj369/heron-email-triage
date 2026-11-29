@@ -22,6 +22,9 @@ input/
 .idea/
 .claude/
 
+# Personal notes
+docs/video_script.md
+
 # OS
 .DS_Store
 Thumbs.db
